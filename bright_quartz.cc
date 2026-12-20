@@ -58,4 +58,39 @@ void hash_sdbm_string() {
     (void)result;
 }
 
+void merge_k_sorted_lists() {
+    std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
+    std::vector<std::size_t> cursor(lists.size(), 0);
+    std::vector<int> output;
+    while (true) {
+        int chosen = -1;
+        for (std::size_t k = 0; k < lists.size(); ++k) {
+            if (cursor[k] >= lists[k].size()) continue;
+            if (chosen < 0 || lists[k][cursor[k]] < lists[static_cast<std::size_t>(chosen)][cursor[static_cast<std::size_t>(chosen)]])
+                chosen = static_cast<int>(k);
+        }
+        if (chosen < 0) break;
+        std::size_t c = static_cast<std::size_t>(chosen);
+        output.push_back(lists[c][cursor[c]]);
+        ++cursor[c];
+    }
+    (void)output.size();
+}
+
+void validate_three_bracket_kinds() {
+    std::string expr = "{[()()]([]}?)";
+    std::vector<char> stack;
+    bool ok = true;
+    for (char ch : expr) {
+        if (ch == '(' || ch == '[' || ch == '{') stack.push_back(ch);
+        else if (ch == ')' || ch == ']' || ch == '}') {
+            char want = ch == ')' ? '(' : (ch == ']' ? '[' : '{');
+            if (stack.empty() || stack.back() != want) { ok = false; break; }
+            stack.pop_back();
+        }
+    }
+    int result = (ok && stack.empty()) ? 1 : 0;
+    (void)result;
+}
+
 }
