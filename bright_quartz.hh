@@ -12,6 +12,8 @@ namespace bright_quartz {
     void hash_sdbm_string();
     void merge_k_sorted_lists();
     void validate_three_bracket_kinds();
+    void count_knight_minimum_moves();
+    void rank_array_elements();
 
 }
 

@@ -12,6 +12,8 @@ int main() {
     bright_quartz::hash_sdbm_string();
     bright_quartz::merge_k_sorted_lists();
     bright_quartz::validate_three_bracket_kinds();
+    bright_quartz::count_knight_minimum_moves();
+    bright_quartz::rank_array_elements();
     noble_willow();
     misty_summit();
     silver_quartz();

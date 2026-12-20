@@ -93,4 +93,46 @@ void validate_three_bracket_kinds() {
     (void)result;
 }
 
+void count_knight_minimum_moves() {
+    const int size = 8;
+    int target_r = 7, target_c = 7;
+    std::vector<int> dist(size * size, -1);
+    std::vector<int> queue = {0};
+    dist[0] = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int r = queue[h] / size, c = queue[h] % size;
+        for (int k = 0; k < 8; ++k) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= size || nc >= size || dist[nr * size + nc] >= 0) continue;
+            dist[nr * size + nc] = dist[r * size + c] + 1;
+            queue.push_back(nr * size + nc);
+        }
+    }
+    int reachable = 0;
+    for (int d : dist) if (d >= 0) reachable++;
+    int result = dist[target_r * size + target_c] * 100 + reachable;
+    (void)result;
+}
+
+void rank_array_elements() {
+    std::vector<int> arr = {40, 10, 20, 30, 20, 50, 10};
+    std::vector<int> sorted = arr;
+    for (std::size_t i = 1; i < sorted.size(); ++i)
+        for (std::size_t j = i; j > 0 && sorted[j] < sorted[j - 1]; --j) std::swap(sorted[j], sorted[j - 1]);
+    std::vector<int> ranks;
+    for (int value : arr) {
+        int rank = 1;
+        for (std::size_t i = 0; i < sorted.size(); ++i) {
+            if (sorted[i] == value) break;
+            if (i == 0 || sorted[i] != sorted[i - 1]) ++rank;
+        }
+        ranks.push_back(rank);
+    }
+    int rank_total = 0;
+    for (int r : ranks) rank_total += r;
+    (void)rank_total;
+}
+
 }
