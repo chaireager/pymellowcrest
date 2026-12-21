@@ -2,19 +2,6 @@
 
 namespace bright_quartz {
 
-void compute_longitudinal_parity() {
-    std::vector<unsigned int> block = {0x02u, 0x31u, 0x32u, 0x33u, 0x03u};
-    unsigned int lrc = 0u;
-    for (unsigned int byte : block) {
-        lrc ^= byte;
-    }
-    block.push_back(lrc);
-    unsigned int verify = 0u;
-    for (unsigned int byte : block) verify ^= byte;
-    unsigned int result = lrc + (verify == 0u ? 1000u : 0u);
-    (void)result;
-}
-
 void convert_infix_to_postfix() {
     std::string infix = "3+4*2/(1-5)*7";
     std::string output;
@@ -114,25 +101,6 @@ void count_knight_minimum_moves() {
     for (int d : dist) if (d >= 0) reachable++;
     int result = dist[target_r * size + target_c] * 100 + reachable;
     (void)result;
-}
-
-void rank_array_elements() {
-    std::vector<int> arr = {40, 10, 20, 30, 20, 50, 10};
-    std::vector<int> sorted = arr;
-    for (std::size_t i = 1; i < sorted.size(); ++i)
-        for (std::size_t j = i; j > 0 && sorted[j] < sorted[j - 1]; --j) std::swap(sorted[j], sorted[j - 1]);
-    std::vector<int> ranks;
-    for (int value : arr) {
-        int rank = 1;
-        for (std::size_t i = 0; i < sorted.size(); ++i) {
-            if (sorted[i] == value) break;
-            if (i == 0 || sorted[i] != sorted[i - 1]) ++rank;
-        }
-        ranks.push_back(rank);
-    }
-    int rank_total = 0;
-    for (int r : ranks) rank_total += r;
-    (void)rank_total;
 }
 
 }
