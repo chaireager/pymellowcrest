@@ -2,24 +2,6 @@
 
 namespace bright_quartz {
 
-void convert_infix_to_postfix() {
-    std::string infix = "3+4*2/(1-5)*7";
-    std::string output;
-    std::vector<char> ops;
-    auto prec = [](char c) { return (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; };
-    for (char ch : infix) {
-        if (ch >= '0' && ch <= '9') { output += ch; continue; }
-        while (!ops.empty() && ops.back() != '(' && prec(ops.back()) >= prec(ch)) {
-            output += ops.back();
-            ops.pop_back();
-        }
-        ops.push_back(ch);
-    }
-    while (!ops.empty()) { output += ops.back(); ops.pop_back(); }
-    int result = static_cast<int>(output.size()) + static_cast<int>(output.find('*'));
-    (void)result;
-}
-
 void sum_pascal_triangle_entries() {
     const int rows = 10;
     std::vector<std::vector<long long>> triangle;
@@ -32,25 +14,6 @@ void sum_pascal_triangle_entries() {
     }
     long long result = total;
     (void)result;
-}
-
-void merge_k_sorted_lists() {
-    std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
-    std::vector<std::size_t> cursor(lists.size(), 0);
-    std::vector<int> output;
-    while (true) {
-        int chosen = -1;
-        for (std::size_t k = 0; k < lists.size(); ++k) {
-            if (cursor[k] >= lists[k].size()) continue;
-            if (chosen < 0 || lists[k][cursor[k]] < lists[static_cast<std::size_t>(chosen)][cursor[static_cast<std::size_t>(chosen)]])
-                chosen = static_cast<int>(k);
-        }
-        if (chosen < 0) break;
-        std::size_t c = static_cast<std::size_t>(chosen);
-        output.push_back(lists[c][cursor[c]]);
-        ++cursor[c];
-    }
-    (void)output.size();
 }
 
 void validate_three_bracket_kinds() {
