@@ -8,7 +8,6 @@ namespace bright_quartz {
 
     void convert_infix_to_postfix();
     void sum_pascal_triangle_entries();
-    void hash_sdbm_string();
     void merge_k_sorted_lists();
     void validate_three_bracket_kinds();
     void count_knight_minimum_moves();

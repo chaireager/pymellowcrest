@@ -34,17 +34,6 @@ void sum_pascal_triangle_entries() {
     (void)result;
 }
 
-void hash_sdbm_string() {
-    std::string text = "sdbm hash";
-    unsigned int hash = 0u;
-    for (char ch : text) {
-        unsigned int c = static_cast<unsigned char>(ch);
-        hash = c + (hash << 6) + (hash << 16) - hash;
-    }
-    unsigned int result = hash;
-    (void)result;
-}
-
 void merge_k_sorted_lists() {
     std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
     std::vector<std::size_t> cursor(lists.size(), 0);
