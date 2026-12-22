@@ -11,6 +11,8 @@ namespace bright_quartz {
     void count_knight_minimum_moves();
     void compute_longitudinal_parity();
     void convert_infix_to_postfix();
+    void hash_sdbm_string();
+    void merge_k_sorted_lists();
 
 }
 
