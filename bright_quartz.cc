@@ -103,19 +103,6 @@ void merge_k_sorted_lists() {
     (void)output.size();
 }
 
-void compute_longitudinal_parity() {
-    std::vector<unsigned int> block = {0x02u, 0x31u, 0x32u, 0x33u, 0x03u};
-    unsigned int lrc = 0u;
-    for (unsigned int byte : block) {
-        lrc ^= byte;
-    }
-    block.push_back(lrc);
-    unsigned int verify = 0u;
-    for (unsigned int byte : block) verify ^= byte;
-    unsigned int result = lrc + (verify == 0u ? 1000u : 0u);
-    (void)result;
-}
-
 void rank_array_elements() {
     std::vector<int> arr = {40, 10, 20, 30, 20, 50, 10};
     std::vector<int> sorted = arr;

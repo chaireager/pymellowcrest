@@ -12,7 +12,6 @@ int main() {
     bright_quartz::convert_infix_to_postfix();
     bright_quartz::hash_sdbm_string();
     bright_quartz::merge_k_sorted_lists();
-    bright_quartz::compute_longitudinal_parity();
     bright_quartz::rank_array_elements();
     noble_willow();
     misty_summit();
