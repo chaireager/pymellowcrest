@@ -15,6 +15,8 @@ int main() {
     bright_quartz::rank_array_elements();
     bright_quartz::compute_longitudinal_parity();
     bright_quartz::count_taxicab_circle_points();
+    bright_quartz::sum_narayana_row();
+    bright_quartz::approximate_polygon_perimeter();
     noble_willow();
     misty_summit();
     silver_quartz();
