@@ -184,4 +184,23 @@ void approximate_polygon_perimeter() {
     (void)result;
 }
 
+void add_modulo_wrap() {
+    long long first_addend = 987654321LL;
+    long long second_addend = 876543219LL;
+    long long modulus = 1000000007LL;
+    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
+    (void)wrapped;
+}
+
+void compute_manhattan_distance() {
+    int ax[5] = {1, 4, -2, 7, 0};
+    int ay[5] = {3, -1, 5, 2, 8};
+    long long distance = 0;
+    for (int i = 0; i < 5; ++i) {
+        int d = ax[i] - ay[i];
+        distance += d < 0 ? -d : d;
+    }
+    (void)distance;
+}
+
 }

@@ -17,6 +17,8 @@ namespace bright_quartz {
     void count_taxicab_circle_points();
     void sum_narayana_row();
     void approximate_polygon_perimeter();
+    void add_modulo_wrap();
+    void compute_manhattan_distance();
 
 }
 

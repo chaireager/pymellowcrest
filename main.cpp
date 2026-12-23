@@ -17,6 +17,8 @@ int main() {
     bright_quartz::count_taxicab_circle_points();
     bright_quartz::sum_narayana_row();
     bright_quartz::approximate_polygon_perimeter();
+    bright_quartz::add_modulo_wrap();
+    bright_quartz::compute_manhattan_distance();
     noble_willow();
     misty_summit();
     silver_quartz();
