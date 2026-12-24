@@ -122,19 +122,6 @@ void rank_array_elements() {
     (void)rank_total;
 }
 
-void compute_longitudinal_parity() {
-    std::vector<unsigned int> block = {0x02u, 0x31u, 0x32u, 0x33u, 0x03u};
-    unsigned int lrc = 0u;
-    for (unsigned int byte : block) {
-        lrc ^= byte;
-    }
-    block.push_back(lrc);
-    unsigned int verify = 0u;
-    for (unsigned int byte : block) verify ^= byte;
-    unsigned int result = lrc + (verify == 0u ? 1000u : 0u);
-    (void)result;
-}
-
 void count_taxicab_circle_points() {
     int radius = 5;
     int count = 0;

@@ -13,7 +13,6 @@ namespace bright_quartz {
     void hash_sdbm_string();
     void merge_k_sorted_lists();
     void rank_array_elements();
-    void compute_longitudinal_parity();
     void count_taxicab_circle_points();
     void sum_narayana_row();
     void approximate_polygon_perimeter();
