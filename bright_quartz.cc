@@ -190,4 +190,29 @@ void compute_manhattan_distance() {
     (void)distance;
 }
 
+void compute_longitudinal_parity() {
+    std::vector<unsigned int> block = {0x02u, 0x31u, 0x32u, 0x33u, 0x03u};
+    unsigned int lrc = 0u;
+    for (unsigned int byte : block) {
+        lrc ^= byte;
+    }
+    block.push_back(lrc);
+    unsigned int verify = 0u;
+    for (unsigned int byte : block) verify ^= byte;
+    unsigned int result = lrc + (verify == 0u ? 1000u : 0u);
+    (void)result;
+}
+
+void double_triangle_area() {
+    long long ax = 0, ay = 0;
+    long long bx = 6, by = 1;
+    long long cx = 2, cy = 5;
+    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (twice < 0) {
+        twice = -twice;
+    }
+    long long result = twice;
+    (void)result;
+}
+
 }

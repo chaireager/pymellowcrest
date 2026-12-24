@@ -18,6 +18,8 @@ int main() {
     bright_quartz::approximate_polygon_perimeter();
     bright_quartz::add_modulo_wrap();
     bright_quartz::compute_manhattan_distance();
+    bright_quartz::compute_longitudinal_parity();
+    bright_quartz::double_triangle_area();
     noble_willow();
     misty_summit();
     silver_quartz();

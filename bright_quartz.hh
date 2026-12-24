@@ -18,6 +18,8 @@ namespace bright_quartz {
     void approximate_polygon_perimeter();
     void add_modulo_wrap();
     void compute_manhattan_distance();
+    void compute_longitudinal_parity();
+    void double_triangle_area();
 
 }
 
