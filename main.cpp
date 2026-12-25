@@ -20,6 +20,8 @@ int main() {
     bright_quartz::compute_manhattan_distance();
     bright_quartz::compute_longitudinal_parity();
     bright_quartz::double_triangle_area();
+    bright_quartz::simulate_deque_operations();
+    bright_quartz::score_of_parentheses_nested();
     noble_willow();
     misty_summit();
     silver_quartz();

@@ -20,6 +20,8 @@ namespace bright_quartz {
     void compute_manhattan_distance();
     void compute_longitudinal_parity();
     void double_triangle_area();
+    void simulate_deque_operations();
+    void score_of_parentheses_nested();
 
 }
 

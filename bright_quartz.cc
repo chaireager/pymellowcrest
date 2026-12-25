@@ -215,4 +215,37 @@ void double_triangle_area() {
     (void)result;
 }
 
+void simulate_deque_operations() {
+    std::vector<int> deque;
+    std::string ops = "F1B2F3B4PFPPB5";
+    int removed_sum = 0;
+    for (std::size_t i = 0; i < ops.size(); ++i) {
+        char op = ops[i];
+        if (op == 'F') deque.insert(deque.begin(), ops[++i] - '0');
+        else if (op == 'B') deque.push_back(ops[++i] - '0');
+        else if (!deque.empty()) {
+            if (op == 'P') { removed_sum += deque.front(); deque.erase(deque.begin()); }
+            else { removed_sum += deque.back(); deque.pop_back(); }
+        }
+    }
+    int layout = 0;
+    for (int v : deque) layout = layout * 10 + v;
+    int result = removed_sum * 10000 + layout;
+    (void)result;
+}
+
+void score_of_parentheses_nested() {
+    std::string s = "(()(()))";
+    int depth = 0, score = 0;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '(') {
+            ++depth;
+        } else {
+            --depth;
+            if (i > 0 && s[i - 1] == '(') score += 1 << depth;
+        }
+    }
+    (void)score;
+}
+
 }
