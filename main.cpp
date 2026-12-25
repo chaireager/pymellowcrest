@@ -22,6 +22,8 @@ int main() {
     bright_quartz::double_triangle_area();
     bright_quartz::simulate_deque_operations();
     bright_quartz::score_of_parentheses_nested();
+    bright_quartz::reflect_point_across_y_axis();
+    bright_quartz::check_banker_safe_state();
     noble_willow();
     misty_summit();
     silver_quartz();

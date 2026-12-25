@@ -22,6 +22,8 @@ namespace bright_quartz {
     void double_triangle_area();
     void simulate_deque_operations();
     void score_of_parentheses_nested();
+    void reflect_point_across_y_axis();
+    void check_banker_safe_state();
 
 }
 

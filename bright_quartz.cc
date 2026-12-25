@@ -248,4 +248,38 @@ void score_of_parentheses_nested() {
     (void)score;
 }
 
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
+}
+
+void check_banker_safe_state() {
+    std::vector<std::vector<int>> allocation = {{0, 1, 0}, {2, 0, 0}, {3, 0, 2}, {2, 1, 1}, {0, 0, 2}};
+    std::vector<std::vector<int>> maximum = {{7, 5, 3}, {3, 2, 2}, {9, 0, 2}, {2, 2, 2}, {4, 3, 3}};
+    std::vector<int> available = {3, 3, 2};
+    std::vector<bool> finished(allocation.size(), false);
+    std::vector<int> sequence;
+    for (bool progress = true; progress;) {
+        progress = false;
+        for (std::size_t p = 0; p < allocation.size(); ++p) {
+            bool fits = !finished[p];
+            for (std::size_t r = 0; fits && r < available.size(); ++r) fits = maximum[p][r] - allocation[p][r] <= available[r];
+            if (!fits) continue;
+            for (std::size_t r = 0; r < available.size(); ++r) available[r] += allocation[p][r];
+            finished[p] = true;
+            sequence.push_back(static_cast<int>(p));
+            progress = true;
+        }
+    }
+    int result = sequence.size() == allocation.size() ? 1 : 0;
+    for (int p : sequence) result = result * 10 + p;
+    (void)result;
+}
+
 }
