@@ -24,6 +24,8 @@ namespace bright_quartz {
     void score_of_parentheses_nested();
     void reflect_point_across_y_axis();
     void check_banker_safe_state();
+    void perform_gaussian_elimination_step();
+    void base_conversion_decimal_to_any();
 
 }
 

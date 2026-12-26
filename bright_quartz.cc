@@ -282,4 +282,33 @@ void check_banker_safe_state() {
     (void)result;
 }
 
+void perform_gaussian_elimination_step() {
+    double aug[3][4] = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int pivot = 0;
+    for (int r = pivot + 1; r < 3; ++r) {
+        double factor = aug[r][pivot] / aug[pivot][pivot];
+        for (int c = pivot; c < 4; ++c) aug[r][c] -= factor * aug[pivot][c];
+    }
+    double x3 = aug[2][3] / aug[2][2];
+    double x2 = (aug[1][3] - aug[1][2] * x3) / aug[1][1];
+    double x1 = (aug[0][3] - aug[0][2] * x3 - aug[0][1] * x2) / aug[0][0];
+    double result = x1 * 100 + x2 * 10 + x3;
+    (void)result;
+}
+
+void base_conversion_decimal_to_any() {
+    long number = 100000;
+    int base = 36;
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
+    std::string repr;
+    if (base >= 2 && base <= 36) {
+        long v = number;
+        do {
+            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
+            v /= base;
+        } while (v > 0);
+    }
+    (void)repr;
+}
+
 }
